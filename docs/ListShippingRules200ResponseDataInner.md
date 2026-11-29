@@ -6,8 +6,9 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** | Unique shipping rule identifier |  |
 | **name** | **String** | Shipping rule name |  |
+| **internal_name** | **String** | Your own label for the rule in lists and pickers. Checkout shows &#x60;name&#x60;, never this. |  |
 | **description** | **String** | Optional description |  |
-| **translations** | [**Hash&lt;String, ListShippingRules200ResponseDataInnerTranslationsValue&gt;**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language |  |
+| **translations** | [**Hash&lt;String, ListShippingRules200ResponseDataInnerTranslationsValue&gt;**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language, keyed by ISO 639-1 language code |  |
 | **direction** | **String** | Whether this rule is for outbound or inbound (return) shipments | [default to &#39;outbound&#39;] |
 | **carrier_id** | **String** | Carrier ID |  |
 | **product_id** | **String** | Product ID from carrier |  |
@@ -21,7 +22,8 @@
 | **max_weight** | **Float** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. |  |
 | **min_order_value** | **Float** | Minimum required order value in currency units. Orders below this are excluded from the rule. |  |
 | **max_order_value** | **Float** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. |  |
-| **conditions** | [**Array&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Rule conditions (weight/price/quantity) |  |
+| **conditions** | [**Array&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate |  |
+| **availability** | [**Array&lt;ListShippingRules200ResponseDataInnerAvailabilityInner&gt;**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. |  |
 | **generate_proforma_invoice** | **Boolean** | Generate proforma invoice for shipments | [default to false] |
 | **generate_commercial_invoice** | **Boolean** | Generate commercial invoice for international shipments | [default to false] |
 | **generate_packing_list** | **Boolean** | Generate a packing slip with parcel and item details | [default to false] |
@@ -50,8 +52,9 @@ require 'zippendo'
 instance = Zippendo::ListShippingRules200ResponseDataInner.new(
   id: rule_01HZX9K2QF,
   name: Standard DK,
+  internal_name: GLS DK under 100,
   description: Standard levering i Danmark,
-  translations: {&quot;da&quot;:{&quot;name&quot;:&quot;Levering til døren&quot;,&quot;description&quot;:&quot;Leveres inden for 1-2 hverdage&quot;},&quot;de&quot;:{&quot;name&quot;:&quot;Lieferung bis zur Haustür&quot;}},
+  translations: {&quot;da&quot;:{&quot;name&quot;:&quot;Levering til døren&quot;,&quot;description&quot;:&quot;Leveres inden for 1-2 hverdage&quot;},&quot;de&quot;:{&quot;name&quot;:&quot;Lieferung bis zur Haustür&quot;},&quot;es&quot;:{&quot;name&quot;:&quot;Entrega a domicilio&quot;}},
   direction: outbound,
   carrier_id: carr_01HZX9K2QF,
   product_id: PNL13,
@@ -66,6 +69,7 @@ instance = Zippendo::ListShippingRules200ResponseDataInner.new(
   min_order_value: 0,
   max_order_value: 5000,
   conditions: [{&quot;type&quot;:&quot;flatRate&quot;,&quot;shippingPrice&quot;:39,&quot;currency&quot;:&quot;DKK&quot;}],
+  availability: [{&quot;type&quot;:&quot;products&quot;,&quot;match&quot;:&quot;containsNone&quot;,&quot;skus&quot;:[&quot;SOFA-*&quot;]}],
   generate_proforma_invoice: false,
   generate_commercial_invoice: false,
   generate_packing_list: false,

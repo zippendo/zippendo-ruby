@@ -21,11 +21,15 @@ module Zippendo
     # Return shipping rule name
     attr_accessor :name
 
+    # Return shipping rule's internal name
+    attr_accessor :internal_name
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'id' => :'id',
-        :'name' => :'name'
+        :'name' => :'name',
+        :'internal_name' => :'internalName'
       }
     end
 
@@ -43,13 +47,15 @@ module Zippendo
     def self.openapi_types
       {
         :'id' => :'String',
-        :'name' => :'String'
+        :'name' => :'String',
+        :'internal_name' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'internal_name'
       ])
     end
 
@@ -79,6 +85,12 @@ module Zippendo
         self.name = attributes[:'name']
       else
         self.name = nil
+      end
+
+      if attributes.key?(:'internal_name')
+        self.internal_name = attributes[:'internal_name']
+      else
+        self.internal_name = nil
       end
     end
 
@@ -133,7 +145,8 @@ module Zippendo
       return true if self.equal?(o)
       self.class == o.class &&
           id == o.id &&
-          name == o.name
+          name == o.name &&
+          internal_name == o.internal_name
     end
 
     # @see the `==` method
@@ -145,7 +158,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name].hash
+      [id, name, internal_name].hash
     end
 
     # Builds the object from hash

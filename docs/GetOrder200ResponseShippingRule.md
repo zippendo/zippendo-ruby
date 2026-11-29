@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** | Unique shipping rule identifier. |  |
 | **name** | **String** | Display name of the shipping rule. |  |
+| **internal_name** | **String** | The rule&#39;s internal name, shown to your team instead of its checkout name. | [optional] |
 | **carrier_id** | **String** | Carrier applied by the rule. |  |
 | **product_id** | **String** | Carrier product applied by the rule. |  |
 | **services** | **Array&lt;String&gt;** | Additional service codes applied by the rule. |  |
@@ -25,6 +26,7 @@ require 'zippendo'
 instance = Zippendo::GetOrder200ResponseShippingRule.new(
   id: rule_3c4d5e6f,
   name: Domestic standard,
+  internal_name: GLS DK under 100,
   carrier_id: car_pn_001,
   product_id: prod_mypack_home,
   services: [&quot;A7&quot;],

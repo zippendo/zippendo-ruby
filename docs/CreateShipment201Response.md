@@ -8,7 +8,7 @@
 | **reference** | **String** | Customer-facing shipment reference. |  |
 | **address_id** | **String** | Sender address identifier. | [optional] |
 | **service_point_id** | **String** | Selected service point ID. | [optional] |
-| **parties** | [**Array&lt;CreateShipment201ResponsePartiesInner&gt;**](CreateShipment201ResponsePartiesInner.md) | Parties involved in the shipment (sender, receiver, etc.). |  |
+| **parties** | [**Array&lt;CreateShipment201ResponsePartiesInner&gt;**](CreateShipment201ResponsePartiesInner.md) | Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in. |  |
 | **type** | **String** | Direction of the shipment relative to the organization. |  |
 | **carrier_settings** | [**ListShipments200ResponseDataInnerCarrierSettings**](ListShipments200ResponseDataInnerCarrierSettings.md) |  |  |
 | **parcels** | [**Array&lt;CreateShipment201ResponseParcelsInner&gt;**](CreateShipment201ResponseParcelsInner.md) | Parcels included in the shipment. |  |

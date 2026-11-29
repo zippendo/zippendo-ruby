@@ -42,8 +42,15 @@ module Zippendo
     # ISO 4217 currency code.
     attr_accessor :currency
 
+    attr_accessor :destination
+
+    attr_accessor :shipping_rule
+
     # Number of shipments created for the order.
     attr_accessor :shipment_count
+
+    # Where the order's parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.
+    attr_accessor :tracking_status
 
     attr_accessor :order_channel
 
@@ -87,7 +94,10 @@ module Zippendo
         :'subtotal_amount' => :'subtotalAmount',
         :'total_amount' => :'totalAmount',
         :'currency' => :'currency',
+        :'destination' => :'destination',
+        :'shipping_rule' => :'shippingRule',
         :'shipment_count' => :'shipmentCount',
+        :'tracking_status' => :'trackingStatus',
         :'order_channel' => :'orderChannel',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt'
@@ -116,7 +126,10 @@ module Zippendo
         :'subtotal_amount' => :'Float',
         :'total_amount' => :'Float',
         :'currency' => :'String',
+        :'destination' => :'ListOrders200ResponseDataInnerDestination',
+        :'shipping_rule' => :'ListOrders200ResponseDataInnerShippingRule',
         :'shipment_count' => :'Integer',
+        :'tracking_status' => :'String',
         :'order_channel' => :'ListOrders200ResponseDataInnerOrderChannel',
         :'created_at' => :'String',
         :'updated_at' => :'String'
@@ -132,6 +145,8 @@ module Zippendo
         :'subtotal_amount',
         :'total_amount',
         :'currency',
+        :'destination',
+        :'shipping_rule',
       ])
     end
 
@@ -195,10 +210,26 @@ module Zippendo
         self.currency = attributes[:'currency']
       end
 
+      if attributes.key?(:'destination')
+        self.destination = attributes[:'destination']
+      else
+        self.destination = nil
+      end
+
+      if attributes.key?(:'shipping_rule')
+        self.shipping_rule = attributes[:'shipping_rule']
+      else
+        self.shipping_rule = nil
+      end
+
       if attributes.key?(:'shipment_count')
         self.shipment_count = attributes[:'shipment_count']
       else
         self.shipment_count = nil
+      end
+
+      if attributes.key?(:'tracking_status')
+        self.tracking_status = attributes[:'tracking_status']
       end
 
       if attributes.key?(:'order_channel')
@@ -276,6 +307,8 @@ module Zippendo
       return false if @shipment_count.nil?
       return false if @shipment_count > 9007199254740991
       return false if @shipment_count < 0
+      tracking_status_validator = EnumAttributeValidator.new('String', ["created", "awaiting_pickup", "picked_up", "in_transit", "out_for_delivery", "ready_for_pickup", "delivered", "returned", "exception"])
+      return false unless tracking_status_validator.valid?(@tracking_status)
       return false if @order_channel.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
@@ -330,6 +363,16 @@ module Zippendo
       @shipment_count = shipment_count
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] tracking_status Object to be assigned
+    def tracking_status=(tracking_status)
+      validator = EnumAttributeValidator.new('String', ["created", "awaiting_pickup", "picked_up", "in_transit", "out_for_delivery", "ready_for_pickup", "delivered", "returned", "exception"])
+      unless validator.valid?(tracking_status)
+        fail ArgumentError, "invalid value for \"tracking_status\", must be one of #{validator.allowable_values}."
+      end
+      @tracking_status = tracking_status
+    end
+
     # Custom attribute writer method with validation
     # @param [Object] order_channel Value to be assigned
     def order_channel=(order_channel)
@@ -374,7 +417,10 @@ module Zippendo
           subtotal_amount == o.subtotal_amount &&
           total_amount == o.total_amount &&
           currency == o.currency &&
+          destination == o.destination &&
+          shipping_rule == o.shipping_rule &&
           shipment_count == o.shipment_count &&
+          tracking_status == o.tracking_status &&
           order_channel == o.order_channel &&
           created_at == o.created_at &&
           updated_at == o.updated_at
@@ -389,7 +435,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, order_number, customer_name, customer_email, status, brand_id, subtotal_amount, total_amount, currency, shipment_count, order_channel, created_at, updated_at].hash
+      [id, order_number, customer_name, customer_email, status, brand_id, subtotal_amount, total_amount, currency, destination, shipping_rule, shipment_count, tracking_status, order_channel, created_at, updated_at].hash
     end
 
     # Builds the object from hash

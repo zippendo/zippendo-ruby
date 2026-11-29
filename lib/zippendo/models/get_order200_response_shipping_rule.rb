@@ -21,6 +21,9 @@ module Zippendo
     # Display name of the shipping rule.
     attr_accessor :name
 
+    # The rule's internal name, shown to your team instead of its checkout name.
+    attr_accessor :internal_name
+
     # Carrier applied by the rule.
     attr_accessor :carrier_id
 
@@ -56,6 +59,7 @@ module Zippendo
       {
         :'id' => :'id',
         :'name' => :'name',
+        :'internal_name' => :'internalName',
         :'carrier_id' => :'carrierId',
         :'product_id' => :'productId',
         :'services' => :'services',
@@ -84,6 +88,7 @@ module Zippendo
       {
         :'id' => :'String',
         :'name' => :'String',
+        :'internal_name' => :'String',
         :'carrier_id' => :'String',
         :'product_id' => :'String',
         :'services' => :'Array<String>',
@@ -100,6 +105,7 @@ module Zippendo
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'internal_name',
         :'return_shipping_rule_id',
         :'label_printer_id',
         :'document_printer_id'
@@ -132,6 +138,10 @@ module Zippendo
         self.name = attributes[:'name']
       else
         self.name = nil
+      end
+
+      if attributes.key?(:'internal_name')
+        self.internal_name = attributes[:'internal_name']
       end
 
       if attributes.key?(:'carrier_id')
@@ -297,6 +307,7 @@ module Zippendo
       self.class == o.class &&
           id == o.id &&
           name == o.name &&
+          internal_name == o.internal_name &&
           carrier_id == o.carrier_id &&
           product_id == o.product_id &&
           services == o.services &&
@@ -318,7 +329,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, carrier_id, product_id, services, address_id, return_shipping_rule_id, auto_create_return_shipment, auto_print_labels, auto_print_documents, label_printer_id, document_printer_id].hash
+      [id, name, internal_name, carrier_id, product_id, services, address_id, return_shipping_rule_id, auto_create_return_shipment, auto_print_labels, auto_print_documents, label_printer_id, document_printer_id].hash
     end
 
     # Builds the object from hash

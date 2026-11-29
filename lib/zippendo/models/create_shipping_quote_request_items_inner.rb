@@ -36,6 +36,15 @@ module Zippendo
     # Variant ID
     attr_accessor :variant_id
 
+    # Per-unit length in centimetres. 0 means unknown.
+    attr_accessor :length_cm
+
+    # Per-unit width in centimetres. 0 means unknown.
+    attr_accessor :width_cm
+
+    # Per-unit height in centimetres. 0 means unknown.
+    attr_accessor :height_cm
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -45,7 +54,10 @@ module Zippendo
         :'grams' => :'grams',
         :'price' => :'price',
         :'product_id' => :'productId',
-        :'variant_id' => :'variantId'
+        :'variant_id' => :'variantId',
+        :'length_cm' => :'lengthCm',
+        :'width_cm' => :'widthCm',
+        :'height_cm' => :'heightCm'
       }
     end
 
@@ -68,7 +80,10 @@ module Zippendo
         :'grams' => :'Float',
         :'price' => :'Float',
         :'product_id' => :'String',
-        :'variant_id' => :'String'
+        :'variant_id' => :'String',
+        :'length_cm' => :'Float',
+        :'width_cm' => :'Float',
+        :'height_cm' => :'Float'
       }
     end
 
@@ -77,7 +92,7 @@ module Zippendo
       Set.new([
         :'sku',
         :'product_id',
-        :'variant_id'
+        :'variant_id',
       ])
     end
 
@@ -132,6 +147,18 @@ module Zippendo
       if attributes.key?(:'variant_id')
         self.variant_id = attributes[:'variant_id']
       end
+
+      if attributes.key?(:'length_cm')
+        self.length_cm = attributes[:'length_cm']
+      end
+
+      if attributes.key?(:'width_cm')
+        self.width_cm = attributes[:'width_cm']
+      end
+
+      if attributes.key?(:'height_cm')
+        self.height_cm = attributes[:'height_cm']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -171,6 +198,18 @@ module Zippendo
         invalid_properties.push('invalid value for "price", must be greater than or equal to 0.')
       end
 
+      if !@length_cm.nil? && @length_cm < 0
+        invalid_properties.push('invalid value for "length_cm", must be greater than or equal to 0.')
+      end
+
+      if !@width_cm.nil? && @width_cm < 0
+        invalid_properties.push('invalid value for "width_cm", must be greater than or equal to 0.')
+      end
+
+      if !@height_cm.nil? && @height_cm < 0
+        invalid_properties.push('invalid value for "height_cm", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -186,6 +225,9 @@ module Zippendo
       return false if @grams < 0
       return false if @price.nil?
       return false if @price < 0
+      return false if !@length_cm.nil? && @length_cm < 0
+      return false if !@width_cm.nil? && @width_cm < 0
+      return false if !@height_cm.nil? && @height_cm < 0
       true
     end
 
@@ -245,6 +287,48 @@ module Zippendo
       @price = price
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] length_cm Value to be assigned
+    def length_cm=(length_cm)
+      if length_cm.nil?
+        fail ArgumentError, 'length_cm cannot be nil'
+      end
+
+      if length_cm < 0
+        fail ArgumentError, 'invalid value for "length_cm", must be greater than or equal to 0.'
+      end
+
+      @length_cm = length_cm
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] width_cm Value to be assigned
+    def width_cm=(width_cm)
+      if width_cm.nil?
+        fail ArgumentError, 'width_cm cannot be nil'
+      end
+
+      if width_cm < 0
+        fail ArgumentError, 'invalid value for "width_cm", must be greater than or equal to 0.'
+      end
+
+      @width_cm = width_cm
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] height_cm Value to be assigned
+    def height_cm=(height_cm)
+      if height_cm.nil?
+        fail ArgumentError, 'height_cm cannot be nil'
+      end
+
+      if height_cm < 0
+        fail ArgumentError, 'invalid value for "height_cm", must be greater than or equal to 0.'
+      end
+
+      @height_cm = height_cm
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -256,7 +340,10 @@ module Zippendo
           grams == o.grams &&
           price == o.price &&
           product_id == o.product_id &&
-          variant_id == o.variant_id
+          variant_id == o.variant_id &&
+          length_cm == o.length_cm &&
+          width_cm == o.width_cm &&
+          height_cm == o.height_cm
     end
 
     # @see the `==` method
@@ -268,7 +355,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, sku, quantity, grams, price, product_id, variant_id].hash
+      [name, sku, quantity, grams, price, product_id, variant_id, length_cm, width_cm, height_cm].hash
     end
 
     # Builds the object from hash

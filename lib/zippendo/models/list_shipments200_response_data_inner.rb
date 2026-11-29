@@ -29,10 +29,19 @@ module Zippendo
     # Lifecycle status of the shipment.
     attr_accessor :status
 
+    # The latest tracking status the carrier reported. Left out until the carrier reports one.
+    attr_accessor :tracking_status
+
     # Brand this record belongs to, or null when it is organization-wide
     attr_accessor :brand_id
 
     attr_accessor :address
+
+    attr_accessor :origin
+
+    attr_accessor :destination
+
+    attr_accessor :shipping_rule
 
     # Timestamp when the shipment was created.
     attr_accessor :created_at
@@ -70,8 +79,12 @@ module Zippendo
         :'type' => :'type',
         :'carrier_settings' => :'carrierSettings',
         :'status' => :'status',
+        :'tracking_status' => :'trackingStatus',
         :'brand_id' => :'brandId',
         :'address' => :'address',
+        :'origin' => :'origin',
+        :'destination' => :'destination',
+        :'shipping_rule' => :'shippingRule',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt'
       }
@@ -95,8 +108,12 @@ module Zippendo
         :'type' => :'String',
         :'carrier_settings' => :'ListShipments200ResponseDataInnerCarrierSettings',
         :'status' => :'String',
+        :'tracking_status' => :'String',
         :'brand_id' => :'String',
         :'address' => :'ListShipments200ResponseDataInnerAddress',
+        :'origin' => :'ListShipments200ResponseDataInnerOrigin',
+        :'destination' => :'ListShipments200ResponseDataInnerDestination',
+        :'shipping_rule' => :'ListShipments200ResponseDataInnerShippingRule',
         :'created_at' => :'String',
         :'updated_at' => :'String'
       }
@@ -107,6 +124,9 @@ module Zippendo
       Set.new([
         :'brand_id',
         :'address',
+        :'origin',
+        :'destination',
+        :'shipping_rule',
       ])
     end
 
@@ -156,6 +176,10 @@ module Zippendo
         self.status = nil
       end
 
+      if attributes.key?(:'tracking_status')
+        self.tracking_status = attributes[:'tracking_status']
+      end
+
       if attributes.key?(:'brand_id')
         self.brand_id = attributes[:'brand_id']
       else
@@ -164,6 +188,24 @@ module Zippendo
 
       if attributes.key?(:'address')
         self.address = attributes[:'address']
+      end
+
+      if attributes.key?(:'origin')
+        self.origin = attributes[:'origin']
+      else
+        self.origin = nil
+      end
+
+      if attributes.key?(:'destination')
+        self.destination = attributes[:'destination']
+      else
+        self.destination = nil
+      end
+
+      if attributes.key?(:'shipping_rule')
+        self.shipping_rule = attributes[:'shipping_rule']
+      else
+        self.shipping_rule = nil
       end
 
       if attributes.key?(:'created_at')
@@ -228,6 +270,8 @@ module Zippendo
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["draft", "pending", "processing", "dispatched", "partly_dispatched", "error", "cancelled", "on_hold"])
       return false unless status_validator.valid?(@status)
+      tracking_status_validator = EnumAttributeValidator.new('String', ["created", "awaiting_pickup", "picked_up", "in_transit", "out_for_delivery", "ready_for_pickup", "delivered", "returned", "exception"])
+      return false unless tracking_status_validator.valid?(@tracking_status)
       return false if @created_at.nil?
       return false if @updated_at.nil?
       true
@@ -283,6 +327,16 @@ module Zippendo
       @status = status
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] tracking_status Object to be assigned
+    def tracking_status=(tracking_status)
+      validator = EnumAttributeValidator.new('String', ["created", "awaiting_pickup", "picked_up", "in_transit", "out_for_delivery", "ready_for_pickup", "delivered", "returned", "exception"])
+      unless validator.valid?(tracking_status)
+        fail ArgumentError, "invalid value for \"tracking_status\", must be one of #{validator.allowable_values}."
+      end
+      @tracking_status = tracking_status
+    end
+
     # Custom attribute writer method with validation
     # @param [Object] created_at Value to be assigned
     def created_at=(created_at)
@@ -313,8 +367,12 @@ module Zippendo
           type == o.type &&
           carrier_settings == o.carrier_settings &&
           status == o.status &&
+          tracking_status == o.tracking_status &&
           brand_id == o.brand_id &&
           address == o.address &&
+          origin == o.origin &&
+          destination == o.destination &&
+          shipping_rule == o.shipping_rule &&
           created_at == o.created_at &&
           updated_at == o.updated_at
     end
@@ -328,7 +386,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, reference, type, carrier_settings, status, brand_id, address, created_at, updated_at].hash
+      [id, reference, type, carrier_settings, status, tracking_status, brand_id, address, origin, destination, shipping_rule, created_at, updated_at].hash
     end
 
     # Builds the object from hash

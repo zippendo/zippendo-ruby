@@ -21,10 +21,13 @@ module Zippendo
     # Shipping rule name
     attr_accessor :name
 
+    # Your own label for the rule in lists and pickers. Checkout shows `name`, never this.
+    attr_accessor :internal_name
+
     # Optional description
     attr_accessor :description
 
-    # Checkout name and description per language
+    # Checkout name and description per language, keyed by ISO 639-1 language code
     attr_accessor :translations
 
     # Whether this rule is for outbound or inbound (return) shipments
@@ -66,8 +69,11 @@ module Zippendo
     # Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule.
     attr_accessor :max_order_value
 
-    # Rule conditions (weight/price/quantity)
+    # Price tiers; the cheapest tier the cart meets prices the rate
     attr_accessor :conditions
+
+    # Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+    attr_accessor :availability
 
     # Generate proforma invoice for shipments
     attr_accessor :generate_proforma_invoice
@@ -138,6 +144,7 @@ module Zippendo
       {
         :'id' => :'id',
         :'name' => :'name',
+        :'internal_name' => :'internalName',
         :'description' => :'description',
         :'translations' => :'translations',
         :'direction' => :'direction',
@@ -154,6 +161,7 @@ module Zippendo
         :'min_order_value' => :'minOrderValue',
         :'max_order_value' => :'maxOrderValue',
         :'conditions' => :'conditions',
+        :'availability' => :'availability',
         :'generate_proforma_invoice' => :'generateProformaInvoice',
         :'generate_commercial_invoice' => :'generateCommercialInvoice',
         :'generate_packing_list' => :'generatePackingList',
@@ -186,6 +194,7 @@ module Zippendo
       {
         :'id' => :'String',
         :'name' => :'String',
+        :'internal_name' => :'String',
         :'description' => :'String',
         :'translations' => :'Hash<String, ListShippingRules200ResponseDataInnerTranslationsValue>',
         :'direction' => :'String',
@@ -202,6 +211,7 @@ module Zippendo
         :'min_order_value' => :'Float',
         :'max_order_value' => :'Float',
         :'conditions' => :'Array<ListShippingRules200ResponseDataInnerConditionsInner>',
+        :'availability' => :'Array<ListShippingRules200ResponseDataInnerAvailabilityInner>',
         :'generate_proforma_invoice' => :'Boolean',
         :'generate_commercial_invoice' => :'Boolean',
         :'generate_packing_list' => :'Boolean',
@@ -222,6 +232,7 @@ module Zippendo
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'internal_name',
         :'description',
         :'min_weight',
         :'max_weight',
@@ -260,6 +271,12 @@ module Zippendo
         self.name = attributes[:'name']
       else
         self.name = nil
+      end
+
+      if attributes.key?(:'internal_name')
+        self.internal_name = attributes[:'internal_name']
+      else
+        self.internal_name = nil
       end
 
       if attributes.key?(:'description')
@@ -366,6 +383,14 @@ module Zippendo
         end
       else
         self.conditions = nil
+      end
+
+      if attributes.key?(:'availability')
+        if (value = attributes[:'availability']).is_a?(Array)
+          self.availability = value
+        end
+      else
+        self.availability = nil
       end
 
       if attributes.key?(:'generate_proforma_invoice')
@@ -530,6 +555,14 @@ module Zippendo
         invalid_properties.push('invalid value for "conditions", conditions cannot be nil.')
       end
 
+      if @availability.nil?
+        invalid_properties.push('invalid value for "availability", availability cannot be nil.')
+      end
+
+      if @availability.length > 20
+        invalid_properties.push('invalid value for "availability", number of items must be less than or equal to 20.')
+      end
+
       if @generate_proforma_invoice.nil?
         invalid_properties.push('invalid value for "generate_proforma_invoice", generate_proforma_invoice cannot be nil.')
       end
@@ -597,6 +630,8 @@ module Zippendo
       return false if @min_order_value < 0
       return false if @max_order_value < 0
       return false if @conditions.nil?
+      return false if @availability.nil?
+      return false if @availability.length > 20
       return false if @generate_proforma_invoice.nil?
       return false if @generate_commercial_invoice.nil?
       return false if @generate_packing_list.nil?
@@ -787,6 +822,20 @@ module Zippendo
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] availability Value to be assigned
+    def availability=(availability)
+      if availability.nil?
+        fail ArgumentError, 'availability cannot be nil'
+      end
+
+      if availability.length > 20
+        fail ArgumentError, 'invalid value for "availability", number of items must be less than or equal to 20.'
+      end
+
+      @availability = availability
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] generate_proforma_invoice Value to be assigned
     def generate_proforma_invoice=(generate_proforma_invoice)
       if generate_proforma_invoice.nil?
@@ -893,6 +942,7 @@ module Zippendo
       self.class == o.class &&
           id == o.id &&
           name == o.name &&
+          internal_name == o.internal_name &&
           description == o.description &&
           translations == o.translations &&
           direction == o.direction &&
@@ -909,6 +959,7 @@ module Zippendo
           min_order_value == o.min_order_value &&
           max_order_value == o.max_order_value &&
           conditions == o.conditions &&
+          availability == o.availability &&
           generate_proforma_invoice == o.generate_proforma_invoice &&
           generate_commercial_invoice == o.generate_commercial_invoice &&
           generate_packing_list == o.generate_packing_list &&
@@ -934,7 +985,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, translations, direction, carrier_id, product_id, services, additional_parameters, address_id, receiving_countries, email_notification, phone_notification, min_weight, max_weight, min_order_value, max_order_value, conditions, generate_proforma_invoice, generate_commercial_invoice, generate_packing_list, auto_print_labels, auto_print_documents, auto_print_trigger, label_printer_id, document_printer_id, return_shipping_rule_id, auto_create_return_shipment, org_id, brand_id, created_at, updated_at].hash
+      [id, name, internal_name, description, translations, direction, carrier_id, product_id, services, additional_parameters, address_id, receiving_countries, email_notification, phone_notification, min_weight, max_weight, min_order_value, max_order_value, conditions, availability, generate_proforma_invoice, generate_commercial_invoice, generate_packing_list, auto_print_labels, auto_print_documents, auto_print_trigger, label_printer_id, document_printer_id, return_shipping_rule_id, auto_create_return_shipment, org_id, brand_id, created_at, updated_at].hash
     end
 
     # Builds the object from hash

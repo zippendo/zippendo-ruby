@@ -27,7 +27,7 @@ module Zippendo
     # Selected service point ID.
     attr_accessor :service_point_id
 
-    # Parties involved in the shipment (sender, receiver, etc.).
+    # Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.
     attr_accessor :parties
 
     # Direction of the shipment relative to the organization.

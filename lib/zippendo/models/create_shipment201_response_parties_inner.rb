@@ -214,44 +214,20 @@ module Zippendo
         invalid_properties.push('invalid value for "name", name cannot be nil.')
       end
 
-      if @name.to_s.length < 1
-        invalid_properties.push('invalid value for "name", the character length must be greater than or equal to 1.')
-      end
-
       if @address1.nil?
         invalid_properties.push('invalid value for "address1", address1 cannot be nil.')
-      end
-
-      if @address1.to_s.length < 1
-        invalid_properties.push('invalid value for "address1", the character length must be greater than or equal to 1.')
       end
 
       if @postal_code.nil?
         invalid_properties.push('invalid value for "postal_code", postal_code cannot be nil.')
       end
 
-      if @postal_code.to_s.length < 1
-        invalid_properties.push('invalid value for "postal_code", the character length must be greater than or equal to 1.')
-      end
-
       if @city.nil?
         invalid_properties.push('invalid value for "city", city cannot be nil.')
       end
 
-      if @city.to_s.length < 1
-        invalid_properties.push('invalid value for "city", the character length must be greater than or equal to 1.')
-      end
-
       if @country_code.nil?
         invalid_properties.push('invalid value for "country_code", country_code cannot be nil.')
-      end
-
-      if @country_code.to_s.length > 2
-        invalid_properties.push('invalid value for "country_code", the character length must be smaller than or equal to 2.')
-      end
-
-      if @country_code.to_s.length < 2
-        invalid_properties.push('invalid value for "country_code", the character length must be greater than or equal to 2.')
       end
 
       pattern = Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
@@ -274,16 +250,10 @@ module Zippendo
       type_validator = EnumAttributeValidator.new('String', ["sender", "receiver", "pickup", "billing", "freight_payer", "service_point", "return"])
       return false unless type_validator.valid?(@type)
       return false if @name.nil?
-      return false if @name.to_s.length < 1
       return false if @address1.nil?
-      return false if @address1.to_s.length < 1
       return false if @postal_code.nil?
-      return false if @postal_code.to_s.length < 1
       return false if @city.nil?
-      return false if @city.to_s.length < 1
       return false if @country_code.nil?
-      return false if @country_code.to_s.length > 2
-      return false if @country_code.to_s.length < 2
       return false if !@email.nil? && @email !~ Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
       return false if @attributes.nil?
       true
@@ -306,10 +276,6 @@ module Zippendo
         fail ArgumentError, 'name cannot be nil'
       end
 
-      if name.to_s.length < 1
-        fail ArgumentError, 'invalid value for "name", the character length must be greater than or equal to 1.'
-      end
-
       @name = name
     end
 
@@ -318,10 +284,6 @@ module Zippendo
     def address1=(address1)
       if address1.nil?
         fail ArgumentError, 'address1 cannot be nil'
-      end
-
-      if address1.to_s.length < 1
-        fail ArgumentError, 'invalid value for "address1", the character length must be greater than or equal to 1.'
       end
 
       @address1 = address1
@@ -334,10 +296,6 @@ module Zippendo
         fail ArgumentError, 'postal_code cannot be nil'
       end
 
-      if postal_code.to_s.length < 1
-        fail ArgumentError, 'invalid value for "postal_code", the character length must be greater than or equal to 1.'
-      end
-
       @postal_code = postal_code
     end
 
@@ -348,10 +306,6 @@ module Zippendo
         fail ArgumentError, 'city cannot be nil'
       end
 
-      if city.to_s.length < 1
-        fail ArgumentError, 'invalid value for "city", the character length must be greater than or equal to 1.'
-      end
-
       @city = city
     end
 
@@ -360,14 +314,6 @@ module Zippendo
     def country_code=(country_code)
       if country_code.nil?
         fail ArgumentError, 'country_code cannot be nil'
-      end
-
-      if country_code.to_s.length > 2
-        fail ArgumentError, 'invalid value for "country_code", the character length must be smaller than or equal to 2.'
-      end
-
-      if country_code.to_s.length < 2
-        fail ArgumentError, 'invalid value for "country_code", the character length must be greater than or equal to 2.'
       end
 
       @country_code = country_code
