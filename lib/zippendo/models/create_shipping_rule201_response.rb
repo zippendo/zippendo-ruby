@@ -69,11 +69,14 @@ module Zippendo
     # Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule.
     attr_accessor :max_order_value
 
-    # Price tiers; the cheapest tier the cart meets prices the rate
+    # Price tiers; when no `productConditions` entry matches, the cheapest tier the cart meets prices the rate
     attr_accessor :conditions
 
     # Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
     attr_accessor :availability
+
+    # Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the `conditions` tiers; the rate is offered when a tier in either list matches.
+    attr_accessor :product_conditions
 
     # Generate proforma invoice for shipments
     attr_accessor :generate_proforma_invoice
@@ -162,6 +165,7 @@ module Zippendo
         :'max_order_value' => :'maxOrderValue',
         :'conditions' => :'conditions',
         :'availability' => :'availability',
+        :'product_conditions' => :'productConditions',
         :'generate_proforma_invoice' => :'generateProformaInvoice',
         :'generate_commercial_invoice' => :'generateCommercialInvoice',
         :'generate_packing_list' => :'generatePackingList',
@@ -212,6 +216,7 @@ module Zippendo
         :'max_order_value' => :'Float',
         :'conditions' => :'Array<ListShippingRules200ResponseDataInnerConditionsInner>',
         :'availability' => :'Array<ListShippingRules200ResponseDataInnerAvailabilityInner>',
+        :'product_conditions' => :'Array<ListShippingRules200ResponseDataInnerProductConditionsInner>',
         :'generate_proforma_invoice' => :'Boolean',
         :'generate_commercial_invoice' => :'Boolean',
         :'generate_packing_list' => :'Boolean',
@@ -393,6 +398,14 @@ module Zippendo
         self.availability = nil
       end
 
+      if attributes.key?(:'product_conditions')
+        if (value = attributes[:'product_conditions']).is_a?(Array)
+          self.product_conditions = value
+        end
+      else
+        self.product_conditions = nil
+      end
+
       if attributes.key?(:'generate_proforma_invoice')
         self.generate_proforma_invoice = attributes[:'generate_proforma_invoice']
       else
@@ -563,6 +576,14 @@ module Zippendo
         invalid_properties.push('invalid value for "availability", number of items must be less than or equal to 20.')
       end
 
+      if @product_conditions.nil?
+        invalid_properties.push('invalid value for "product_conditions", product_conditions cannot be nil.')
+      end
+
+      if @product_conditions.length > 20
+        invalid_properties.push('invalid value for "product_conditions", number of items must be less than or equal to 20.')
+      end
+
       if @generate_proforma_invoice.nil?
         invalid_properties.push('invalid value for "generate_proforma_invoice", generate_proforma_invoice cannot be nil.')
       end
@@ -632,6 +653,8 @@ module Zippendo
       return false if @conditions.nil?
       return false if @availability.nil?
       return false if @availability.length > 20
+      return false if @product_conditions.nil?
+      return false if @product_conditions.length > 20
       return false if @generate_proforma_invoice.nil?
       return false if @generate_commercial_invoice.nil?
       return false if @generate_packing_list.nil?
@@ -836,6 +859,20 @@ module Zippendo
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] product_conditions Value to be assigned
+    def product_conditions=(product_conditions)
+      if product_conditions.nil?
+        fail ArgumentError, 'product_conditions cannot be nil'
+      end
+
+      if product_conditions.length > 20
+        fail ArgumentError, 'invalid value for "product_conditions", number of items must be less than or equal to 20.'
+      end
+
+      @product_conditions = product_conditions
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] generate_proforma_invoice Value to be assigned
     def generate_proforma_invoice=(generate_proforma_invoice)
       if generate_proforma_invoice.nil?
@@ -960,6 +997,7 @@ module Zippendo
           max_order_value == o.max_order_value &&
           conditions == o.conditions &&
           availability == o.availability &&
+          product_conditions == o.product_conditions &&
           generate_proforma_invoice == o.generate_proforma_invoice &&
           generate_commercial_invoice == o.generate_commercial_invoice &&
           generate_packing_list == o.generate_packing_list &&
@@ -985,7 +1023,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, internal_name, description, translations, direction, carrier_id, product_id, services, additional_parameters, address_id, receiving_countries, email_notification, phone_notification, min_weight, max_weight, min_order_value, max_order_value, conditions, availability, generate_proforma_invoice, generate_commercial_invoice, generate_packing_list, auto_print_labels, auto_print_documents, auto_print_trigger, label_printer_id, document_printer_id, return_shipping_rule_id, auto_create_return_shipment, org_id, brand_id, created_at, updated_at].hash
+      [id, name, internal_name, description, translations, direction, carrier_id, product_id, services, additional_parameters, address_id, receiving_countries, email_notification, phone_notification, min_weight, max_weight, min_order_value, max_order_value, conditions, availability, product_conditions, generate_proforma_invoice, generate_commercial_invoice, generate_packing_list, auto_print_labels, auto_print_documents, auto_print_trigger, label_printer_id, document_printer_id, return_shipping_rule_id, auto_create_return_shipment, org_id, brand_id, created_at, updated_at].hash
     end
 
     # Builds the object from hash

@@ -22,8 +22,9 @@
 | **max_weight** | **Float** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. |  |
 | **min_order_value** | **Float** | Minimum required order value in currency units. Orders below this are excluded from the rule. |  |
 | **max_order_value** | **Float** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. |  |
-| **conditions** | [**Array&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate |  |
+| **conditions** | [**Array&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate |  |
 | **availability** | [**Array&lt;ListShippingRules200ResponseDataInnerAvailabilityInner&gt;**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. |  |
+| **product_conditions** | [**Array&lt;ListShippingRules200ResponseDataInnerProductConditionsInner&gt;**](ListShippingRules200ResponseDataInnerProductConditionsInner.md) | Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches. |  |
 | **generate_proforma_invoice** | **Boolean** | Generate proforma invoice for shipments | [default to false] |
 | **generate_commercial_invoice** | **Boolean** | Generate commercial invoice for international shipments | [default to false] |
 | **generate_packing_list** | **Boolean** | Generate a packing slip with parcel and item details | [default to false] |
@@ -70,6 +71,7 @@ instance = Zippendo::ListShippingRules200ResponseDataInner.new(
   max_order_value: 5000,
   conditions: [{&quot;type&quot;:&quot;flatRate&quot;,&quot;shippingPrice&quot;:39,&quot;currency&quot;:&quot;DKK&quot;}],
   availability: [{&quot;type&quot;:&quot;products&quot;,&quot;match&quot;:&quot;containsNone&quot;,&quot;skus&quot;:[&quot;SOFA-*&quot;]}],
+  product_conditions: [{&quot;type&quot;:&quot;products&quot;,&quot;match&quot;:&quot;containsAny&quot;,&quot;skus&quot;:[&quot;SOFA-*&quot;],&quot;shippingPrice&quot;:300,&quot;currency&quot;:&quot;DKK&quot;}],
   generate_proforma_invoice: false,
   generate_commercial_invoice: false,
   generate_packing_list: false,
