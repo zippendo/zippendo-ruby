@@ -95,6 +95,12 @@ docs/GetBillingUsage200ResponseShipments.md
 docs/GetBillingUsage200ResponseZippyCredits.md
 docs/GetOrder200Response.md
 docs/GetOrder200ResponseOrderLinesInner.md
+docs/GetOrder200ResponseReturnInfo.md
+docs/GetOrder200ResponseReturnInfoFee.md
+docs/GetOrder200ResponseReturnInfoLinesInner.md
+docs/GetOrder200ResponseReturnInfoOriginalOrder.md
+docs/GetOrder200ResponseReturnInfoRefund.md
+docs/GetOrder200ResponseReturnOrdersInner.md
 docs/GetOrder200ResponseShipmentsInner.md
 docs/GetOrder200ResponseShipmentsInnerParcelsInner.md
 docs/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.md
@@ -310,6 +316,12 @@ lib/zippendo/models/get_billing_usage200_response_shipments.rb
 lib/zippendo/models/get_billing_usage200_response_zippy_credits.rb
 lib/zippendo/models/get_order200_response.rb
 lib/zippendo/models/get_order200_response_order_lines_inner.rb
+lib/zippendo/models/get_order200_response_return_info.rb
+lib/zippendo/models/get_order200_response_return_info_fee.rb
+lib/zippendo/models/get_order200_response_return_info_lines_inner.rb
+lib/zippendo/models/get_order200_response_return_info_original_order.rb
+lib/zippendo/models/get_order200_response_return_info_refund.rb
+lib/zippendo/models/get_order200_response_return_orders_inner.rb
 lib/zippendo/models/get_order200_response_shipments_inner.rb
 lib/zippendo/models/get_order200_response_shipments_inner_parcels_inner.rb
 lib/zippendo/models/get_order200_response_shipments_inner_parcels_inner_order_lines_inner.rb

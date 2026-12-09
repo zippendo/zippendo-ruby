@@ -30,6 +30,9 @@ module Zippendo
     # Order fulfillment status derived from its shipments.
     attr_accessor :status
 
+    # Whether the order is a sale or a return of one.
+    attr_accessor :type
+
     # Brand this record belongs to, or null when it is organization-wide
     attr_accessor :brand_id
 
@@ -90,6 +93,7 @@ module Zippendo
         :'customer_name' => :'customerName',
         :'customer_email' => :'customerEmail',
         :'status' => :'status',
+        :'type' => :'type',
         :'brand_id' => :'brandId',
         :'subtotal_amount' => :'subtotalAmount',
         :'total_amount' => :'totalAmount',
@@ -122,6 +126,7 @@ module Zippendo
         :'customer_name' => :'String',
         :'customer_email' => :'String',
         :'status' => :'String',
+        :'type' => :'String',
         :'brand_id' => :'String',
         :'subtotal_amount' => :'Float',
         :'total_amount' => :'Float',
@@ -190,6 +195,10 @@ module Zippendo
         self.status = attributes[:'status']
       else
         self.status = nil
+      end
+
+      if attributes.key?(:'type')
+        self.type = attributes[:'type']
       end
 
       if attributes.key?(:'brand_id')
@@ -304,6 +313,8 @@ module Zippendo
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["pending", "processing", "partially_fulfilled", "fulfilled", "error", "cancelled"])
       return false unless status_validator.valid?(@status)
+      type_validator = EnumAttributeValidator.new('String', ["sale", "return"])
+      return false unless type_validator.valid?(@type)
       return false if @shipment_count.nil?
       return false if @shipment_count > 9007199254740991
       return false if @shipment_count < 0
@@ -343,6 +354,16 @@ module Zippendo
         fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
       end
       @status = status
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] type Object to be assigned
+    def type=(type)
+      validator = EnumAttributeValidator.new('String', ["sale", "return"])
+      unless validator.valid?(type)
+        fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
+      end
+      @type = type
     end
 
     # Custom attribute writer method with validation
@@ -413,6 +434,7 @@ module Zippendo
           customer_name == o.customer_name &&
           customer_email == o.customer_email &&
           status == o.status &&
+          type == o.type &&
           brand_id == o.brand_id &&
           subtotal_amount == o.subtotal_amount &&
           total_amount == o.total_amount &&
@@ -435,7 +457,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, order_number, customer_name, customer_email, status, brand_id, subtotal_amount, total_amount, currency, destination, shipping_rule, shipment_count, tracking_status, order_channel, created_at, updated_at].hash
+      [id, order_number, customer_name, customer_email, status, type, brand_id, subtotal_amount, total_amount, currency, destination, shipping_rule, shipment_count, tracking_status, order_channel, created_at, updated_at].hash
     end
 
     # Builds the object from hash

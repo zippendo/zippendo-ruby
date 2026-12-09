@@ -88,7 +88,7 @@ end
 
 Delete shipping rule
 
-Deletes a shipping rule belonging to the organization.
+Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
 ### Examples
 

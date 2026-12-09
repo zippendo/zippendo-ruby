@@ -15,6 +15,7 @@
 | **total_amount** | **Float** | Order grand total. | [optional] |
 | **currency** | **String** | ISO 4217 currency code. | [optional] |
 | **status** | **String** | Order fulfillment status derived from its shipments. |  |
+| **type** | **String** | Whether the order is a sale or a return of one. | [optional] |
 | **shipping_rule_id** | **String** | ID of the applied shipping rule. | [optional] |
 | **notes** | **String** | Free-form internal notes. | [optional] |
 | **external_data** | **Hash&lt;String, Object&gt;** | Raw platform-specific payload for reference. | [optional] |
@@ -24,6 +25,8 @@
 | **updated_at** | **String** | Last update timestamp (ISO 8601). |  |
 | **order_channel** | [**ListOrders200ResponseDataInnerOrderChannel**](ListOrders200ResponseDataInnerOrderChannel.md) |  |  |
 | **shipping_rule** | [**GetOrder200ResponseShippingRule**](GetOrder200ResponseShippingRule.md) |  | [optional] |
+| **return_info** | [**GetOrder200ResponseReturnInfo**](GetOrder200ResponseReturnInfo.md) |  | [optional] |
+| **return_orders** | [**Array&lt;GetOrder200ResponseReturnOrdersInner&gt;**](GetOrder200ResponseReturnOrdersInner.md) | Return orders made from this sale. | [optional] |
 | **shipments** | [**Array&lt;GetOrder200ResponseShipmentsInner&gt;**](GetOrder200ResponseShipmentsInner.md) |  |  |
 
 ## Example
@@ -43,6 +46,7 @@ instance = Zippendo::GetOrder200Response.new(
   total_amount: 1047,
   currency: DKK,
   status: processing,
+  type: sale,
   shipping_rule_id: clz9k2f0a0002abcd5678ijkl,
   notes: Leave at front desk,
   external_data: null,
@@ -52,6 +56,8 @@ instance = Zippendo::GetOrder200Response.new(
   updated_at: 2026-06-22T14:30:00.000Z,
   order_channel: null,
   shipping_rule: null,
+  return_info: null,
+  return_orders: null,
   shipments: null
 )
 ```

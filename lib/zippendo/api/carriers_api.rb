@@ -94,7 +94,7 @@ module Zippendo
     end
 
     # Disconnect carrier
-    # Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+    # Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
     # @param org_id [String] Organization ID
     # @param carrier_id [String] Carrier ID
     # @param [Hash] opts the optional parameters
@@ -105,7 +105,7 @@ module Zippendo
     end
 
     # Disconnect carrier
-    # Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+    # Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
     # @param org_id [String] Organization ID
     # @param carrier_id [String] Carrier ID
     # @param [Hash] opts the optional parameters

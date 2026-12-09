@@ -15,6 +15,7 @@
 | **total_amount** | **Float** | Order grand total. | [optional] |
 | **currency** | **String** | ISO 4217 currency code. | [optional] |
 | **status** | **String** | Order fulfillment status derived from its shipments. |  |
+| **type** | **String** | Whether the order is a sale or a return of one. | [optional] |
 | **shipping_rule_id** | **String** | ID of the applied shipping rule. | [optional] |
 | **notes** | **String** | Free-form internal notes. | [optional] |
 | **external_data** | **Hash&lt;String, Object&gt;** | Raw platform-specific payload for reference. | [optional] |
@@ -40,6 +41,7 @@ instance = Zippendo::CreateOrder201Response.new(
   total_amount: 1047,
   currency: DKK,
   status: processing,
+  type: sale,
   shipping_rule_id: clz9k2f0a0002abcd5678ijkl,
   notes: Leave at front desk,
   external_data: null,

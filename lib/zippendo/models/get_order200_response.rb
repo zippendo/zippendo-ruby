@@ -47,6 +47,9 @@ module Zippendo
     # Order fulfillment status derived from its shipments.
     attr_accessor :status
 
+    # Whether the order is a sale or a return of one.
+    attr_accessor :type
+
     # ID of the applied shipping rule.
     attr_accessor :shipping_rule_id
 
@@ -71,6 +74,11 @@ module Zippendo
     attr_accessor :order_channel
 
     attr_accessor :shipping_rule
+
+    attr_accessor :return_info
+
+    # Return orders made from this sale.
+    attr_accessor :return_orders
 
     attr_accessor :shipments
 
@@ -110,6 +118,7 @@ module Zippendo
         :'total_amount' => :'totalAmount',
         :'currency' => :'currency',
         :'status' => :'status',
+        :'type' => :'type',
         :'shipping_rule_id' => :'shippingRuleId',
         :'notes' => :'notes',
         :'external_data' => :'externalData',
@@ -119,6 +128,8 @@ module Zippendo
         :'updated_at' => :'updatedAt',
         :'order_channel' => :'orderChannel',
         :'shipping_rule' => :'shippingRule',
+        :'return_info' => :'returnInfo',
+        :'return_orders' => :'returnOrders',
         :'shipments' => :'shipments'
       }
     end
@@ -147,6 +158,7 @@ module Zippendo
         :'total_amount' => :'Float',
         :'currency' => :'String',
         :'status' => :'String',
+        :'type' => :'String',
         :'shipping_rule_id' => :'String',
         :'notes' => :'String',
         :'external_data' => :'Hash<String, Object>',
@@ -156,6 +168,8 @@ module Zippendo
         :'updated_at' => :'String',
         :'order_channel' => :'ListOrders200ResponseDataInnerOrderChannel',
         :'shipping_rule' => :'GetOrder200ResponseShippingRule',
+        :'return_info' => :'GetOrder200ResponseReturnInfo',
+        :'return_orders' => :'Array<GetOrder200ResponseReturnOrdersInner>',
         :'shipments' => :'Array<GetOrder200ResponseShipmentsInner>'
       }
     end
@@ -174,6 +188,7 @@ module Zippendo
         :'notes',
         :'external_data',
         :'shipping_rule',
+        :'return_info',
       ])
     end
 
@@ -247,6 +262,10 @@ module Zippendo
         self.status = nil
       end
 
+      if attributes.key?(:'type')
+        self.type = attributes[:'type']
+      end
+
       if attributes.key?(:'shipping_rule_id')
         self.shipping_rule_id = attributes[:'shipping_rule_id']
       end
@@ -293,6 +312,16 @@ module Zippendo
 
       if attributes.key?(:'shipping_rule')
         self.shipping_rule = attributes[:'shipping_rule']
+      end
+
+      if attributes.key?(:'return_info')
+        self.return_info = attributes[:'return_info']
+      end
+
+      if attributes.key?(:'return_orders')
+        if (value = attributes[:'return_orders']).is_a?(Array)
+          self.return_orders = value
+        end
       end
 
       if attributes.key?(:'shipments')
@@ -362,6 +391,8 @@ module Zippendo
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["pending", "processing", "partially_fulfilled", "fulfilled", "error", "cancelled"])
       return false unless status_validator.valid?(@status)
+      type_validator = EnumAttributeValidator.new('String', ["sale", "return"])
+      return false unless type_validator.valid?(@type)
       return false if @order_channel_id.nil?
       return false if @org_id.nil?
       return false if @created_at.nil?
@@ -409,6 +440,16 @@ module Zippendo
         fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
       end
       @status = status
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] type Object to be assigned
+    def type=(type)
+      validator = EnumAttributeValidator.new('String', ["sale", "return"])
+      unless validator.valid?(type)
+        fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
+      end
+      @type = type
     end
 
     # Custom attribute writer method with validation
@@ -487,6 +528,7 @@ module Zippendo
           total_amount == o.total_amount &&
           currency == o.currency &&
           status == o.status &&
+          type == o.type &&
           shipping_rule_id == o.shipping_rule_id &&
           notes == o.notes &&
           external_data == o.external_data &&
@@ -496,6 +538,8 @@ module Zippendo
           updated_at == o.updated_at &&
           order_channel == o.order_channel &&
           shipping_rule == o.shipping_rule &&
+          return_info == o.return_info &&
+          return_orders == o.return_orders &&
           shipments == o.shipments
     end
 
@@ -508,7 +552,7 @@ module Zippendo
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, order_number, external_id, customer_name, customer_email, shipping_address, order_lines, subtotal_amount, total_amount, currency, status, shipping_rule_id, notes, external_data, order_channel_id, org_id, created_at, updated_at, order_channel, shipping_rule, shipments].hash
+      [id, order_number, external_id, customer_name, customer_email, shipping_address, order_lines, subtotal_amount, total_amount, currency, status, type, shipping_rule_id, notes, external_data, order_channel_id, org_id, created_at, updated_at, order_channel, shipping_rule, return_info, return_orders, shipments].hash
     end
 
     # Builds the object from hash
