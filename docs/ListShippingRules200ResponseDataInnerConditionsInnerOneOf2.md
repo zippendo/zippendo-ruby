@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **type** | **String** | Condition type discriminator |  |
-| **price_type** | **String** | Whether to compare against subtotal (before discounts) or total (after discounts) | [default to &#39;total&#39;] |
+| **price_type** | **String** | Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends. | [default to &#39;total&#39;] |
 | **min** | **Float** | Minimum cart value (inclusive) |  |
 | **max** | **Float** | Maximum cart value (inclusive) |  |
 | **shipping_price** | **Float** | Shipping price when condition matches |  |

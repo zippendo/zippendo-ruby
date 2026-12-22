@@ -18,7 +18,7 @@ module Zippendo
     # Display name for the channel.
     attr_accessor :name
 
-    # Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+    # Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
     attr_accessor :type
 
     # Brand this channel belongs to; null for organization-wide

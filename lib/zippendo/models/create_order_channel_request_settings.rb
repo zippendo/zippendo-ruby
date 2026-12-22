@@ -18,7 +18,7 @@ module Zippendo
     # Use webhooks for real-time order sync.
     attr_accessor :use_webhooks
 
-    # WooCommerce store URL.
+    # Store URL of a WooCommerce or Magento channel.
     attr_accessor :site_url
 
     # Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs.
@@ -30,7 +30,7 @@ module Zippendo
     # Polling interval in minutes (5-1440).
     attr_accessor :sync_interval_minutes
 
-    # Create a shipment automatically when an order arrives.
+    # Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
     attr_accessor :auto_ship_on_create
 
     # Default carrier ID for auto-shipping.

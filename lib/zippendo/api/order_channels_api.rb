@@ -163,7 +163,7 @@ module Zippendo
     end
 
     # Delete order channel
-    # Deletes an order channel and cascades deletion of its orders.
+    # Deletes an order channel and its orders, including the channel's return orders with their refund records and return photos. Its shipments stay, without the link to their order.
     # @param org_id [String] Organization ID.
     # @param channel_id [String] Order channel ID.
     # @param [Hash] opts the optional parameters
@@ -174,7 +174,7 @@ module Zippendo
     end
 
     # Delete order channel
-    # Deletes an order channel and cascades deletion of its orders.
+    # Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
     # @param org_id [String] Organization ID.
     # @param channel_id [String] Order channel ID.
     # @param [Hash] opts the optional parameters
@@ -426,7 +426,7 @@ module Zippendo
       if @api_client.config.client_side_validation && opts[:'brand_scope'] && !allowable_values.include?(opts[:'brand_scope'])
         fail ArgumentError, "invalid value for \"brand_scope\", must be one of #{allowable_values}"
       end
-      allowable_values = ["shopify", "woocommerce", "manual", "custom"]
+      allowable_values = ["shopify", "woocommerce", "manual", "custom", "magento"]
       if @api_client.config.client_side_validation && opts[:'type'] && !allowable_values.include?(opts[:'type'])
         fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
       end

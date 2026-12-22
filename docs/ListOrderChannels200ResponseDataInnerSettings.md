@@ -8,12 +8,12 @@
 | **webhook_id** | **String** | External webhook identifier for management. | [optional] |
 | **webhook_ids** | **Array&lt;Integer&gt;** | Registered WooCommerce webhook ids. | [optional] |
 | **webhook_secret_created_at** | **Time** | When the custom channel&#39;s webhook signing secret was issued. A non-secret signal so clients can show that a secret exists; the secret itself is never returned after creation. | [optional] |
-| **site_url** | **String** | WooCommerce store URL. | [optional] |
+| **site_url** | **String** | Store URL of a WooCommerce or Magento channel. | [optional] |
 | **auto_fulfill** | **Boolean** | Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs. | [optional] |
 | **checkout_token_created_at** | **Time** | When the checkout token was issued (internal; never exposed in API responses). | [optional] |
 | **auto_sync** | **Boolean** | Periodically poll the channel for new orders. | [default to false] |
 | **sync_interval_minutes** | **Integer** | Polling interval in minutes (5-1440). | [default to 15] |
-| **auto_ship_on_create** | **Boolean** | Create a shipment automatically when an order arrives. | [default to false] |
+| **auto_ship_on_create** | **Boolean** | Send the shipment to the carrier automatically when an incoming order matches a shipping rule. | [default to false] |
 | **default_carrier_id** | **String** | Default carrier ID for auto-shipping. | [optional] |
 | **default_product_id** | **String** | Default carrier product ID for auto-shipping. | [optional] |
 | **default_address_id** | **String** | Default sender address ID for auto-shipping. | [optional] |

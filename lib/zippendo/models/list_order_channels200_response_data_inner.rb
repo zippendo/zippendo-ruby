@@ -303,7 +303,7 @@ module Zippendo
       return false if @id.nil?
       return false if @name.nil?
       return false if @type.nil?
-      type_validator = EnumAttributeValidator.new('String', ["shopify", "woocommerce", "manual", "custom"])
+      type_validator = EnumAttributeValidator.new('String', ["shopify", "woocommerce", "manual", "custom", "magento"])
       return false unless type_validator.valid?(@type)
       return false if @enabled.nil?
       return false if @role.nil?
@@ -341,7 +341,7 @@ module Zippendo
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] type Object to be assigned
     def type=(type)
-      validator = EnumAttributeValidator.new('String', ["shopify", "woocommerce", "manual", "custom"])
+      validator = EnumAttributeValidator.new('String', ["shopify", "woocommerce", "manual", "custom", "magento"])
       unless validator.valid?(type)
         fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
       end
